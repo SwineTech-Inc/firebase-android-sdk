@@ -1,0 +1,8 @@
+# CODEOWNERS
+# GitHub evaluates rules top-to-bottom; the LAST matching rule wins.
+# ------------------------------------------------------------------------------
+
+# Default reviewers for everything
+
+* @SwineTech-Inc/mobile
+
