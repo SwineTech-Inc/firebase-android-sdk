@@ -30,4 +30,5 @@ jobs:
       - name: Build and test Firestore
         env:
           FIREBASE_CI: '1'
-        run: ./gradlew :firebase-firestore:check withErrorProne --no-daemon --max-workers=4
+        # Two hosted runs hit SQLite locks with parallel test workers.
+        run: ./gradlew :firebase-firestore:check withErrorProne --no-daemon --max-workers=1
