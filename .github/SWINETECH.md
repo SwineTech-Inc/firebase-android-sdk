@@ -1,7 +1,7 @@
 # SwineTech Firestore pull requests
 
-Vanta checks each pull request for automated checks. Even a documentation change
-needs a run. Keep `.github/workflows/swinetech-firestore.yml` on `pull_request`
+Every pull request needs a passing check, including documentation changes.
+Keep `.github/workflows/swinetech-firestore.yml` on `pull_request`
 without branch, path or changed-module filters.
 
 The **Firestore unit tests** job builds the fork and runs its local JVM tests

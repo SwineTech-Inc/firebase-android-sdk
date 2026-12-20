@@ -6,10 +6,6 @@ on: pull_request
 permissions:
   contents: read
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
 jobs:
   firestore:
     name: Firestore unit tests
