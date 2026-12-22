@@ -30,5 +30,19 @@ jobs:
       - name: Build and test Firestore
         env:
           FIREBASE_CI: '1'
-        # Two hosted runs hit SQLite locks with parallel test workers.
+        # One worker is a mitigation: two hosted runs hit SQLite locks and the
+        # cause is still unknown. If a lock returns, read the uploaded reports
+        # before changing the limit.
         run: ./gradlew :firebase-firestore:check withErrorProne --no-daemon --max-workers=1
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: firestore-test-reports
+          path: |
+            firebase-firestore/build/test-results/**/*.xml
+            firebase-firestore/build/reports/tests/
+          retention-days: 7
+          # A build that fails before the tests run has no reports.
+          if-no-files-found: ignore
